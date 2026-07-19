@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación para Brigite 💌</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #fff0f5 0%, #f3e8ff 30%, #e0f7fa 70%, #fff8e7 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 40px 32px;
+            max-width: 420px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(139, 90, 140, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.5);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Decoraciones flotantes */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.35;
+            z-index: 0;
+        }
+
+        .blob-1 {
+            width: 150px;
+            height: 150px;
+            background: #ffb6c1;
+            top: -40px;
+            right: -40px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .blob-2 {
+            width: 120px;
+            height: 120px;
+            background: #c8b4ff;
+            bottom: -30px;
+            left: -30px;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        .blob-3 {
+            width: 80px;
+            height: 80px;
+            background: #98fb98;
+            top: 50%;
+            right: -20px;
+            animation: float 7s ease-in-out infinite 1s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(-10px, -15px) scale(1.05); }
+            66% { transform: translate(10px, 10px) scale(0.95); }
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .for-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: #a890a8;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .name {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 600;
+            color: #5a3d5c;
+            line-height: 1.2;
+        }
+
+        .lastname {
+            font-size: 13px;
+            color: #8b7a8d;
+            letter-spacing: 0.08em;
+            margin-top: 4px;
+        }
+
+        /* Mensaje */
+        .message {
+            text-align: center;
+            margin: 28px 0;
+            padding: 20px;
+            background: rgba(255, 182, 193, 0.12);
+            border-radius: 16px;
+            border-left: 3px solid rgba(255, 182, 193, 0.4);
+        }
+
+        .message p {
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+            color: #6b5b6d;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .message .author {
+            font-family: 'Inter', sans-serif;
+            font-size: 11px;
+            color: #a890a8;
+            margin-top: 8px;
+            font-style: normal;
+            font-weight: 500;
+        }
+
+        /* Detalles */
+        .details {
+            margin: 24px 0;
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 16px;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 12px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .detail-row:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 12px rgba(139, 90, 140, 0.08);
+        }
+
+        .detail-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .icon-box {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .icon-box.pink { background: rgba(255, 182, 193, 0.35); }
+        .icon-box.lav { background: rgba(200, 180, 255, 0.35); }
+        .icon-box.mint { background: rgba(152, 251, 152, 0.3); }
+        .icon-box.cream { background: rgba(255, 228, 181, 0.4); }
+
+        .icon-box svg {
+            width: 18px;
+            height: 18px;
+            stroke: #7a5d7c;
+            stroke-width: 1.8;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .detail-text .label {
+            font-size: 10px;
+            font-weight: 600;
+            color: #a890a8;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 2px;
+        }
+
+        .detail-text .value {
+            font-size: 15px;
+            color: #4a354c;
+            font-weight: 500;
+        }
+
+        .detail-text .value small {
+            font-size: 12px;
+            color: #8b7a8d;
+            font-weight: 400;
+        }
+
+        /* Botones */
+        .buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 28px;
+            position: relative;
+            min-height: 50px;
+        }
+
+        .btn {
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            position: relative;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #ffb6c1, #dda0dd);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 182, 193, 0.4);
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 182, 193, 0.6);
+        }
+
+        .btn-no {
+            background: rgba(200, 200, 200, 0.3);
+            color: #999;
+            position: absolute;
+            transition: all 0.15s ease;
+        }
+
+        /* Estado aceptado */
+        .accepted-state {
+            display: none;
+            text-align: center;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .accepted-state.active {
+            display: block;
+        }
+
+        .accepted-emoji {
+            font-size: 64px;
+            margin-bottom: 16px;
+            animation: bounce 1s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .accepted-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: #5a3d5c;
+            margin-bottom: 8px;
+        }
+
+        .accepted-sub {
+            font-size: 14px;
+            color: #8b7a8d;
+        }
+
+        .heart-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ffb6c1;
+            font-size: 20px;
+            animation: fall linear forwards;
+            opacity: 0.7;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .card { padding: 28px 20px; }
+            .name { font-size: 26px; }
+            .message p { font-size: 15px; }
+        }
+
+        /* Esconder botones cuando acepta */
+        .buttons.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+
+        <div class="content">
+            <div class="header">
+                <div class="for-label">Invitación para</div>
+                <div class="name">Brigite Emiliana</div>
+                <div class="lastname">Quispe Martini</div>
+            </div>
+
+            <div class="message">
+                <p>"Que el día de mañana sea un día especial para los dos."</p>
+                <div class="author">— Amoramar nos espera</div>
+            </div>
+
+            <div class="details">
+                <div class="detail-row">
+                    <div class="icon-box pink">
+                        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    </div>
+                    <div class="detail-text">
+                        <div class="label">Restaurante</div>
+                        <div class="value">Amoramar</div>
+                    </div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="icon-box lav">
+                        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    </div>
+                    <div class="detail-text">
+                        <div class="label">Fecha</div>
+                        <div class="value">Domingo 19 de julio de 2026</div>
+                    </div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="icon-box mint">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <div class="detail-text">
+                        <div class="label">Hora</div>
+                        <div class="value">2:30 p.m.</div>
+                    </div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="icon-box cream">
+                        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </div>
+                    <div class="detail-text">
+                        <div class="label">Lugar</div>
+                        <div class="value">Av. Pardo y Aliaga 672 <small>San Isidro, Lima</small></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="buttons" id="buttonContainer">
+                <button class="btn btn-yes" onclick="aceptar()">Sí, claro que sí 💕</button>
+                <button class="btn btn-no" id="btnNo" onmouseover="moverBoton()" ontouchstart="moverBoton()">No</button>
+            </div>
+
+            <div class="accepted-state" id="acceptedState">
+                <div class="accepted-emoji">🥰</div>
+                <div class="accepted-text">¡Nos vemos mañana!</div>
+                <div class="accepted-sub">Domingo 19 · 2:30 p.m. · Amoramar</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="heart-rain" id="heartRain"></div>
+
+    <script>
+        // Botón "No" que se escapa
+        function moverBoton() {
+            const btn = document.getElementById('btnNo');
+            const container = document.getElementById('buttonContainer');
+            const containerRect = container.getBoundingClientRect();
+
+            // Calcular posición aleatoria dentro del contenedor
+            const maxX = containerRect.width - btn.offsetWidth - 20;
+            const maxY = containerRect.height - btn.offsetHeight + 40;
+
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY - 20;
+
+            btn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+            btn.style.opacity = '0.6';
+        }
+
+        // Aceptar invitación
+        function aceptar() {
+            document.getElementById('buttonContainer').classList.add('hidden');
+            document.getElementById('acceptedState').classList.add('active');
+
+            // Llover corazones
+            crearLluviaCorazones();
+
+            // Sonido sutil (opcional, descomenta si quieres)
+            // const audio = new Audio('https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3');
+            // audio.play().catch(() => {});
+        }
+
+        // Lluvia de corazones
+        function crearLluviaCorazones() {
+            const container = document.getElementById('heartRain');
+            const hearts = ['💕', '💖', '💗', '💓', '💝', '🌸', '✨'];
+
+            for (let i = 0; i < 40; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                    container.appendChild(heart);
+
+                    setTimeout(() => heart.remove(), 4000);
+                }, i * 100);
+            }
+        }
+
+        // Resetear posición del botón No si el mouse sale del área
+        document.getElementById('buttonContainer').addEventListener('mouseleave', function() {
+            const btn = document.getElementById('btnNo');
+            btn.style.transform = 'translate(0, 0)';
+            btn.style.opacity = '1';
+        });
+    </script>
+</body>
+</html>
